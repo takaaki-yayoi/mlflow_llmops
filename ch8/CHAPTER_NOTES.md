@@ -79,6 +79,7 @@
 - **対応ファイル**: `monitoring/04_evaluation.py`
 - **実行**: `make eval` (第8章のディレクトリで実行)
 - **アライメント済み**: 本書 リスト8.11 通りに `RetrievalGroundedness` / `RelevanceToQuery` / `Safety` / `Guidelines(name="professional_tone")` の組み合わせと、`tags.environment = 'production'` でのフィルタリング、`max_results=100` を反映しました。
+- **`retrieval_groundedness/error_count` の表示**: 評価結果サマリーに `retrieval_groundedness/error_count: 4.000` のような行が出ます。`RetrievalGroundedness` は、検索 (スパンの種類が `RETRIEVER`) を含むトレースだけを採点できます。`make tracing` で作るトレースは OpenAI を直接呼ぶだけで検索をしないため、このスコアラーは全件でエラーになり、その件数が表示されます。ほかの3つのスコアラーは採点されます。MLflow 3.18.2 以前でも同じエラーは起きていますが、サマリーには何も出ません。エラーの件数が出るのは 3.19.0 からです (mlflow/mlflow#27504)。ドキュメント検索を行う RAG エージェントのトレースを対象にすると、このスコアラーも採点されます
 - **残る差分**:
   - リスト8.12 (リアルタイムスコアラー) は Databricks 環境前提のため、OSS の本リポジトリには未収録です。
   - OSS環境では `make eval` を Cron や定期ジョブで回す運用が代替手段になります (8.3.5 継続的評価パイプラインの構築)。
