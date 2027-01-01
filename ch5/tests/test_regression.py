@@ -39,10 +39,11 @@ def make_predict_fn(agent):
 
 # 品質を落としたくない代表的な質問
 #
-# 注意: MLflow 3.17.2 時点では、データに expectations (expected_response など) を含めると
+# 注意: MLflow 3.18.2 以前では、データに expectations (expected_response など) を含めると
 # result.passed が常に False になります。期待値の列もスコアラーの結果として判定されて
-# しまうためです (mlflow/mlflow#25701、修正PR #26151 は未マージ)。そのため、このテストでは
-# expectations を使わず、期待値なしで判定できるスコアラーだけを使っています。
+# しまうためです (mlflow/mlflow#25701、3.19.0 の mlflow/mlflow#27998 で修正)。Python 3.10 では
+# 3.18.2 までしか入らないため、このテストでは expectations を使わず、期待値なしで判定できる
+# スコアラーだけを使っています。
 CRITICAL_QUESTIONS = [
     "MLflowとは何ですか？",
     "実験管理はどのように始めれば良いですか？",

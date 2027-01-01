@@ -159,7 +159,7 @@ uv add deepeval ragas
 - **実行**: `make test-regression` (`uv run pytest tests -v` と同じ)
 - **内容**: 5.6 節の `mlflow.genai.evaluate()` を pytest のテストの中で呼び、`assert result.passed, result.reason` で合否を判定します。スコアラーが1つでも不合格ならテストが失敗するので、プロンプトやモデルを変えたときの品質の後退を CI で止められます。pytest の実行ごとに、種類が `test` のランが1つ作られ、各テストの評価がそこにまとまります
 - **プラグインの有効化**: `@mlflow.test` は MLflow の pytest プラグインを有効にしないと動きません。プラグインは自動では読み込まれないため、`tests/conftest.py` に `pytest_plugins = ["mlflow.pytest.plugin"]` を書いています
-- **MLflow 3.17.2 の不具合**: データに `expectations` (`expected_response` など) を含めると、`result.passed` が常に False になります。期待値の列もスコアラーの結果として判定されてしまうためです (mlflow/mlflow#25701、修正 PR #26151 は 2026年11月時点で未マージ)。そのため、このテストでは `Correctness` を使わず、期待値なしで判定できる `RelevanceToQuery` と `has_reference_link` を使っています
+- **MLflow 3.18.2 以前の不具合**: データに `expectations` (`expected_response` など) を含めると、`result.passed` が常に False になります。期待値の列もスコアラーの結果として判定されてしまうためです (mlflow/mlflow#25701)。MLflow 3.19.0 で修正されました (mlflow/mlflow#27998)。ただし Python 3.10 の環境では 3.18.2 までしか入らないため、このテストでは `Correctness` を使わず、期待値なしで判定できる `RelevanceToQuery` と `has_reference_link` を使っています
 
 # 全体的な注意事項
 
